@@ -11,7 +11,7 @@ describe Locomotive::Steam::ThemeAssetRepository do
   context 'MongoDB' do
 
     let(:site_id) { mongodb_site_id }
-    let(:adapter) { Locomotive::Steam::MongoDBAdapter.new(database: mongodb_database, hosts: ['127.0.0.1:27017']) }
+    let(:adapter) { Locomotive::Steam::MongoDBAdapter.new(database: mongodb_database, hosts: [mongodb_host]) }
 
     describe '#all' do
       subject { repository.all }

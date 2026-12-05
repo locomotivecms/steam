@@ -144,7 +144,7 @@ describe Locomotive::Steam::ContentEntryRepository do
     it_should_behave_like 'a repository' do
 
       let(:site_id)   { mongodb_site_id }
-      let(:adapter)   { Locomotive::Steam::MongoDBAdapter.new(database: mongodb_database, hosts: ['127.0.0.1:27017']) }
+      let(:adapter)   { Locomotive::Steam::MongoDBAdapter.new(database: mongodb_database, hosts: [mongodb_host]) }
       let(:entry_id)  { BSON::ObjectId.from_string('5baf7d38a953300567956448') }
 
       describe 'filter by a date field' do

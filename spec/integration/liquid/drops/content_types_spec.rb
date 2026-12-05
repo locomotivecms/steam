@@ -51,7 +51,7 @@ describe Locomotive::Steam::Liquid::Drops::ContentTypes do
       it_should_behave_like 'listing content entries of a dynamic content type' do
 
         let(:site_id)   { mongodb_site_id }
-        let(:adapter)   { Locomotive::Steam::MongoDBAdapter.new(database: mongodb_database, hosts: ['127.0.0.1:27017']) }
+        let(:adapter)   { Locomotive::Steam::MongoDBAdapter.new(database: mongodb_database, hosts: [mongodb_host]) }
 
       end
 

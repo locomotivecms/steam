@@ -4,7 +4,7 @@ require_relative '../../../lib/locomotive/steam/adapters/mongodb.rb'
 
 describe Locomotive::Steam::MongoDBAdapter do
 
-  let(:adapter) { Locomotive::Steam::MongoDBAdapter.new(database: mongodb_database, hosts: ['127.0.0.1:27017'], min_pool_size: 2, max_pool_size: 5) }
+  let(:adapter) { Locomotive::Steam::MongoDBAdapter.new(database: mongodb_database, hosts: [mongodb_host], min_pool_size: 2, max_pool_size: 5) }
 
   before(:all) do
     described_class.disconnect_session
@@ -43,8 +43,9 @@ describe Locomotive::Steam::MongoDBAdapter do
   end
 
   def current_connections
-    stats = JSON.parse(`mongostat --noheaders -n 1 --json`)
-    stats.dig('localhost', 'conn')&.to_i
+    stats = JSON.parse(`mongostat --host=#{mongodb_host} --noheaders -n 1 --json`)
+    # a single host is queried, whatever the key mongostat gives it
+    stats.values.first&.fetch('conn')&.to_i
   end
 
 end
