@@ -4,7 +4,8 @@ on: [push]
 
 jobs:
   ci_validation:
-    runs-on: ubuntu-latest
+    # ubuntu-latest (26.04) only ships the latest Ruby patch releases, not 3.3.5
+    runs-on: ubuntu-24.04
     
     services:
       mongo:
