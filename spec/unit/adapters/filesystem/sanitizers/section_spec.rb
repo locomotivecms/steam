@@ -70,6 +70,49 @@ describe Locomotive::Steam::Adapters::Filesystem::Sanitizers::Section do
 
       end
 
+      context 'boolean settings explicitly set to false' do
+
+        let(:setting) { { 'id' => 'visible', 'type' => 'checkbox', 'default' => true } }
+
+        let(:definition) do
+          {
+            'settings'  => [setting],
+            'blocks'    => [{ 'type' => 'link', 'settings' => [setting] }],
+            'default'   => {
+              'settings'  => { 'visible' => false },
+              'blocks'    => [{ 'type' => 'link', 'settings' => { 'visible' => false } }]
+            },
+            'presets'   => [
+              { 'name' => 'Inherited', 'use_default' => true },
+              { 'name' => 'Overridden', 'use_default' => true, 'settings' => { 'visible' => false } }
+            ]
+          }
+        end
+
+        it 'keeps false in the default settings' do
+          expect(subject.definition['default']['settings']).to eq('visible' => false)
+        end
+
+        it 'keeps false in the default block settings' do
+          expect(subject.definition['default']['blocks'].first['settings']).to eq('visible' => false)
+        end
+
+        it 'copies false from the default to a preset' do
+          expect(subject.definition['presets'][0]['settings']).to eq('visible' => false)
+        end
+
+        context 'with a true value in the default' do
+
+          before { definition['default']['settings']['visible'] = true }
+
+          it 'keeps false in the preset settings' do
+            expect(subject.definition['presets'][1]['settings']).to eq('visible' => false)
+          end
+
+        end
+
+      end
+
     end
 
   end
