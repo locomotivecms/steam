@@ -3,6 +3,10 @@ require 'locomotive/common'
 module Spec
   module Helpers
 
+    def mongodb_host
+      ENV.fetch('MONGO_HOST', '127.0.0.1:27017')
+    end
+
     def mongodb_database
       'steam_test_1_8_x'
     end

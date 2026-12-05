@@ -1,19 +1,12 @@
+# MongoDB used by the specs, same version as the CI.
+# Published on port 27018 to not clash with another local MongoDB.
 services:
-  db:
-    image: mongo:3
-    volumes:
-      - ./data/db:/data/db
-  steam:
-    image: quay.io/akretion/docky-ruby:latest
-    environment:
-      - MONGO_HOST=db
-    volumes:
-      - .:/workspace
-      - ./bundle:/usr/local/bundle
-    depends_on:
-      - db
-    labels:
-      docky.main.service: True
-      docky.user: ubuntu
-
-version: '3'
+  mongodb:
+    image: mongo:6.0.14
+    ports:
+      - "127.0.0.1:27018:27017"
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand('ping').ok"]
+      interval: 2s
+      timeout: 5s
+      retries: 15

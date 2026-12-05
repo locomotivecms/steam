@@ -66,38 +66,36 @@ see the list in the issues section.
 4. Push to the branch (`git push origin my-new-feature`)
 5. Create new Pull Request
 
-## Running test with docker
+## Running the tests
 
-A docker configuration is included in this repository, you can run all the tests with the following procedure
+Some specs need MongoDB. The Docker configuration of this repository runs the same version as the CI, on port 27018.
 
-First run a bash shell inside the container
+The MongoDB database tools (`mongorestore`, `mongostat`) are required on your machine. On macOS:
 
-```
-docker-compose run steam gosu ubuntu bash
-```
-
-Now you are inside the container you can
-
-Init the database with demo data
-
-```
-rake mongodb:test:seed
+```bash
+brew tap mongodb/brew
+brew install mongodb-database-tools
 ```
 
-Run all the test with
+Start MongoDB:
 
-```
-rake spec
-```
-
-Run specific test with rspec
-
-```
-rspec spec/unit/middlewares/locale_spec.rb
-
+```bash
+docker compose up -d --wait
 ```
 
-Note: you do not need to prefix with bundle exec as the docky-ruby image already add it automatically
+Init the database with demo data:
+
+```bash
+MONGO_HOST=127.0.0.1:27018 bundle exec rake mongodb:test:seed
+```
+
+Run all the tests:
+
+```bash
+MONGO_HOST=127.0.0.1:27018 bundle exec rspec
+```
+
+Without `MONGO_HOST`, the specs use `127.0.0.1:27017`.
 
 ## License
 
