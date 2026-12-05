@@ -44,7 +44,7 @@ module Locomotive::Steam
 
                 # Fallback to use setting `default` key for Standalone/Global section settings and block settings
                 definition['default']['settings'].each do |name, value|
-                  settings[name] ||= value
+                  set_if_missing(settings, name, value)
                 end
 
                 preset_definition['blocks'] = (preset_definition['blocks'] || []) + definition['default']['blocks']
@@ -60,7 +60,7 @@ module Locomotive::Steam
             settings = content['settings'] ||= {}
 
             definition['settings'].each do |setting|
-              settings[setting['id']] = setting['default'] if settings[setting['id']].nil?
+              set_if_missing(settings, setting['id'], setting['default'])
             end
 
             # no definition of blocks, no need to continue
@@ -76,9 +76,14 @@ module Locomotive::Steam
 
               _definition['settings'].each do |setting|
                 block['settings'] ||= {}
-                block['settings'][setting['id']] ||= setting['default']
+                set_if_missing(block['settings'], setting['id'], setting['default'])
               end
             end
+          end
+
+          # Unlike ||=, don't override a value explicitly set to false
+          def set_if_missing(settings, name, value)
+            settings[name] = value if settings[name].nil?
           end
 
         end
